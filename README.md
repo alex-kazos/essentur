@@ -4,10 +4,8 @@ A modern web application built with React, TypeScript, and Vite, featuring drag-
 
 ## Features
 
-- 📊 Data visualization with Chart.js
 - 🎨 Modern UI with Tailwind CSS
 - 🔄 Drag and drop functionality using dnd-kit
-- 🔐 Authentication with Supabase
 - 📱 Responsive design
 - ⚡ Fast development with Vite
 - 🎯 Type safety with TypeScript
