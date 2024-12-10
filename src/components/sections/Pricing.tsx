@@ -11,15 +11,15 @@ export function Pricing() {
           whileInView={{ opacity: 1 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl font-bold mb-4">Transparent Pricing</h2>
+          <h2 className="text-3xl font-bold mb-4">Our Solutions</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Choose the perfect plan for your project needs
+            Choose the perfect solution for your project needs
           </p>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 max-w-4xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 max-w-6xl mx-auto">
           {pricingTiers.map((tier, index) => (
-            <div key={tier.id} className="flex-1 min-w-0 w-full md:max-w-md">
+            <div key={tier.id} className="flex-1 min-w-0 w-full md:max-w-[480px]">
               <PricingCard tier={tier} index={index} />
             </div>
           ))}

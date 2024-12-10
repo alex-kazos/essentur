@@ -44,9 +44,8 @@ export function PricingCard({ tier, index }: PricingCardProps) {
     >
       <div className="p-6 sm:p-8 flex flex-col h-full">
         <div className="mb-8">
-          <h3 className="text-xl sm:text-2xl font-bold mb-4">{tier.name}</h3>
-          <div className="flex items-baseline mb-4">
-            <span className="text-3xl sm:text-4xl font-bold">{tier.price}</span>
+          <div className="min-h-[4rem] sm:min-h-[4.5rem] lg:min-h-[5rem] flex items-center">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold whitespace-nowrap">{tier.name}</h3>
           </div>
           <div className="inline-flex px-3 py-1 rounded-full bg-accent/10 text-accent text-sm mb-2">
             {tier.timeline}
