@@ -74,9 +74,4 @@ export interface Newsletter {
     accent: string;
     hover: string;
   };
-  recentPosts: {
-    title: string;
-    date: string;
-    readTime: string;
-  }[];
 }

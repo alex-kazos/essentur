@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Clock, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from './Button';
 import { NewsletterLogo } from './NewsletterLogo';
 import type { Newsletter } from '@/types';
@@ -17,9 +17,9 @@ export function NewsletterCard({ newsletter }: NewsletterCardProps) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      className={`bg-gradient-to-br ${newsletter.theme.gradient} backdrop-blur-sm rounded-xl border border-border group hover:border-accent/50 transition-all p-8`}
+      className={`bg-gradient-to-br ${newsletter.theme.gradient} backdrop-blur-sm rounded-xl border border-border group hover:border-accent/50 transition-all p-6`}
     >
-      <div className="flex items-start gap-6 mb-8">
+      <div className="flex items-start gap-6 mb-6">
         <NewsletterLogo 
           logo={newsletter.logo}
           title={newsletter.title}
@@ -41,9 +41,9 @@ export function NewsletterCard({ newsletter }: NewsletterCardProps) {
         </div>
       </div>
 
-      <p className="text-muted-foreground mb-8">{newsletter.description}</p>
+      <p className="text-muted-foreground mb-6">{newsletter.description}</p>
 
-      <div className="flex flex-wrap gap-2 mb-8">
+      <div className="flex flex-wrap gap-2 mb-6">
         {newsletter.topics.map((topic, index) => (
           <motion.div
             key={topic.label}
@@ -54,32 +54,6 @@ export function NewsletterCard({ newsletter }: NewsletterCardProps) {
           >
             <topic.icon className="h-4 w-4" />
             <span className="text-sm font-medium">{topic.label}</span>
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="space-y-4 mb-8">
-        <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Latest Insights</h4>
-        {newsletter.recentPosts.map((post) => (
-          <motion.div
-            key={post.title}
-            whileHover={{ x: 4 }}
-            className="group/post cursor-pointer hover:bg-black/20 rounded-lg p-4 transition-all relative"
-            onClick={handleReadMore}
-          >
-            <div className="absolute right-4 top-4 opacity-0 group-hover/post:opacity-100 transition-opacity">
-              <ArrowUpRight className={`h-4 w-4 ${newsletter.theme.accent}`} />
-            </div>
-            <h5 className={`font-medium mb-2 pr-8 ${newsletter.theme.hover} transition-colors line-clamp-2`}>
-              {post.title}
-            </h5>
-            <div className="flex items-center gap-4 text-sm text-muted-foreground">
-              <span>{post.date}</span>
-              <div className="flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                <span>{post.readTime}</span>
-              </div>
-            </div>
           </motion.div>
         ))}
       </div>

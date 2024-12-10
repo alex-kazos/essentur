@@ -20,14 +20,7 @@ export const newsletters: Newsletter[] = [
       gradient: "from-emerald-500/10 to-teal-500/10",
       accent: "text-emerald-500",
       hover: "group-hover:text-emerald-400"
-    },
-    recentPosts: [
-      {
-        title: "AI starts, Ops Deliver",
-        date: "Mar 12, 2024",
-        readTime: "8 min"
-      }
-    ]
+    }
   },
   {
     title: "Built by Alex",
@@ -47,23 +40,6 @@ export const newsletters: Newsletter[] = [
       gradient: "from-blue-500/10 to-violet-500/10",
       accent: "text-blue-500",
       hover: "group-hover:text-blue-400"
-    },
-    recentPosts: [
-      {
-        title: "Building a Scalable AI Infrastructure from Scratch",
-        date: "Mar 10, 2024",
-        readTime: "10 min"
-      },
-      {
-        title: "My Journey from Engineer to Founder",
-        date: "Mar 3, 2024",
-        readTime: "5 min"
-      },
-      {
-        title: "Technical Deep Dive: Architecture Decisions",
-        date: "Feb 25, 2024",
-        readTime: "12 min"
-      }
-    ]
+    }
   }
 ] as const;
