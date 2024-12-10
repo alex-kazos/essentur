@@ -10,8 +10,7 @@ export const stockwise: Product = {
     'Smart restock alerts',
     'AI-driven demand forecasting',
     'Real-time cash flow insights',
-    'AI Product recommendation',
-    'Native Shopify integration'
+    'AI Product recommendation'
   ],
   analytics: [
     { icon: Users, value: '---', label: 'Active Stores' },
