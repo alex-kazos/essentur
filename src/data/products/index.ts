@@ -1,5 +1,5 @@
-import { stockwise } from './stockwise';
+import { stockpilot } from './stockpilot.ts';
 
 export const products = [
-  stockwise
+  stockpilot
 ] as const;

@@ -17,9 +17,11 @@ export const Portfolio = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="flex flex-wrap -mx-4">
           {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+              <div key={project.id} className="w-full md:w-1/2 px-4 mb-8">
+                <ProjectCard project={project} index={index}/>
+              </div>
           ))}
         </div>
       </div>

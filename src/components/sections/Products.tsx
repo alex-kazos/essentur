@@ -50,9 +50,11 @@ function ProductCard({ product }: { product: Product }) {
           ))}
         </div>
 
-        <Button className="w-full py-6 text-lg" disabled>
-          Coming Soon
-        </Button>
+        <a href="https://stockpilotai.com/" target="_blank" rel="noopener noreferrer">
+          <Button className="w-full py-6 text-lg">
+            Learn More
+          </Button>
+        </a>
       </div>
     </motion.div>
   );

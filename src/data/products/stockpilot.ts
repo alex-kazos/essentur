@@ -1,9 +1,9 @@
 import { Store, TrendingUp, DollarSign, Users } from 'lucide-react';
 import type { Product } from '@/types';
 
-export const stockwise: Product = {
+export const stockpilot: Product = {
   icon: Store,
-  name: 'Stockwise',
+  name: 'stockpilot',
   industry: 'E-commerce',
   description: 'Never run out of your best-selling products again. Our AI-powered Inventory Co-Pilot keeps your stock levels lean and efficient with smart alerts and predictive analytics.',
   features: [
