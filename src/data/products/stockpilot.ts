@@ -3,7 +3,7 @@ import type { Product } from '@/types';
 
 export const stockpilot: Product = {
   icon: Store,
-  name: 'stockpilot',
+  name: 'StockPilot',
   industry: 'E-commerce',
   description: 'Never run out of your best-selling products again. Our AI-powered Inventory Co-Pilot keeps your stock levels lean and efficient with smart alerts and predictive analytics.',
   features: [
