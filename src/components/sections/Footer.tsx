@@ -32,7 +32,7 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">About Essentur</h3>
             <p className="text-muted-foreground mb-6">
-              Turn your ideas into a working product in just 30 days. AI-first, fast and built to scale your business affordably. Prefer ready-made tools? We've got you covered—no wasted time, just smarter growth.
+              We help companies turn ideas into market-ready products. From design and AI integration to execution—no hiring, no hidden costs, just results.
             </p>
             
             {/* Social Links */}
