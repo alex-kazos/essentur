@@ -11,10 +11,12 @@ export function Pricing() {
           whileInView={{ opacity: 1 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl font-bold mb-4">Our Solutions</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Choose the perfect solution for your project needs
-          </p>
+          <h1 className="text-4xl font-bold mb-4">Let's Work Together!</h1>
+
+          {/*<h2 className="text-3xl font-bold mb-4">Our Solutions</h2>*/}
+          {/*<p className="text-muted-foreground max-w-2xl mx-auto mb-8">*/}
+          {/*  Choose the perfect solution for your project needs*/}
+          {/*</p>*/}
         </motion.div>
 
         <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 max-w-6xl mx-auto">

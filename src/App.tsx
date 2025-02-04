@@ -29,7 +29,7 @@ function App() {
                 <Hero />
                 <Products />
                 <Portfolio />
-                <Process />
+                {/*<Process />*/}
                 <Pricing />
                 <FAQ />
                 <Newsletter />

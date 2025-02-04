@@ -7,6 +7,7 @@ export type Message = Tables['messages']['Row'];
 export interface Product {
   icon: LucideIcon;
   name: string;
+  industry: string[];
   description: string;
   features: string[];
   analytics: {

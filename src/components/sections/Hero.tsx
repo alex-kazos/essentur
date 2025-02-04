@@ -90,7 +90,7 @@ export const Hero = () => {
             transition={{ duration: 0.8 }}
             className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80 leading-[1.2] px-2"
           >
-            We build AI-first products for Businesses from scratch or as SaaS.
+            Your AI Idea, Built by Those Who’ve Launched Their Own.
           </motion.h1>
           
           <motion.p 
@@ -99,7 +99,7 @@ export const Hero = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-base xs:text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-[1.6] px-4 sm:px-6 md:px-8"
           >
-            Turn your ideas into a working product in just 30 days!
+            We help companies turn ideas into market-ready products. From design and AI integration to execution—no hiring, no hidden costs, just results.
           </motion.p>
 
           <motion.div

@@ -1,17 +1,17 @@
 export const pricingTiers = [
-  {
-    id: 'integration',
-    name: 'Product Integration',
-    timeline: 'Average integration timeline: 1-2 weeks',
-    description: 'Seamlessly integrate our AI solutions with your existing systems through our async collaboration platform, with optional meetings when needed.',
-    features: [
-      'Custom API development',
-      'Real-time sync',
-      '24/7 monitoring',
-      'Optional video calls'
-    ],
-    cta: 'Coming Soon'
-  },
+  // {
+  //   id: 'integration',
+  //   name: 'Product Integration',
+  //   timeline: 'Average integration timeline: 1-2 weeks',
+  //   description: 'Seamlessly integrate our AI solutions with your existing systems through our async collaboration platform, with optional meetings when needed.',
+  //   features: [
+  //     'Custom API development',
+  //     'Real-time sync',
+  //     '24/7 monitoring',
+  //     'Optional video calls'
+  //   ],
+  //   cta: 'Coming Soon'
+  // },
   {
     id: 'custom',
     name: 'Product Development',
