@@ -11,7 +11,7 @@ export const stockpilot: Product = {
   description: 'Never lose a sale to stock errors. StockPilot AI centralizes inventory management, syncs all your sales channels and provides real-time insights via chat. Perfect for Shopify, BigCommerce and Square sellers.',
   features: [
     'User-Friendly Dashboard – Insights, no learning curve.',
-    'AI-Powered Search – Type a question, get instant insights.',
+    'AI Search – Type a question, get instant insights.',
     'Profit Optimization – Spot hidden revenue opportunities.',
     'Demand Forecasting – Predict trends, stay ahead.',
     'Seamless Integrations – Connect your POS and e-Commerce.'

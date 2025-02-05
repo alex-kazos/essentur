@@ -181,7 +181,7 @@ function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                 <div className="space-y-4">
                   {[
                     "User-Friendly Dashboard – Insights, no learning curve.",
-                    "AI-Powered Search – Type a question, get instant insights.",
+                    "AI Search – Type a question, get instant insights.",
                     "Profit Optimization – Spot hidden revenue opportunities.",
                     "Demand Forecasting – Predict trends, stay ahead.",
                     "1-click Integration – Connect your POS and e-Commerce."
