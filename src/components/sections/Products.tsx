@@ -55,30 +55,30 @@ function WaitlistForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex-1">
-      <div className="relative flex items-center h-[58px] bg-[#1A1F2B] rounded-lg border border-gray-800">
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Join our Waitlist to get for 50% off!"
-          className="w-full px-5 bg-transparent text-white placeholder-gray-400 focus:outline-none text-base"
-          disabled={status === 'loading' || status === 'success'}
-        />
-        <button
-          type="submit"
-          disabled={status === 'loading' || status === 'success'}
-          className="absolute right-1.5 top-1.5 bottom-1.5 px-7 rounded-lg bg-purple-500 hover:bg-purple-600 text-white text-base font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {status === 'loading' ? 'Joining...' : status === 'success' ? 'Joined!' : 'Waitlist'}
-        </button>
-      </div>
-      {message && (
-        <p className={`mt-2 text-sm ${status === 'error' ? 'text-red-400' : 'text-green-400'}`}>
-          {message}
-        </p>
-      )}
-    </form>
+<form onSubmit={handleSubmit} className="flex-1">
+  <div className="relative flex items-center h-[58px] bg-[#1A1F2B] rounded-xl border border-gray-800">
+    <input
+      type="email"
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+      placeholder="Join our Waitlist to get for 50% off!"
+      className="w-full px-5 bg-transparent text-white placeholder-gray-400 focus:outline-none text-base"
+      disabled={status === 'loading' || status === 'success'}
+    />
+    <button
+      type="submit"
+      disabled={status === 'loading' || status === 'success'}
+      className="absolute right-1.5 top-1.5 bottom-1.5 px-7 rounded-xl bg-white hover:bg-gray-100 text-black text-base font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      {status === 'loading' ? 'Joining...' : status === 'success' ? 'Joined!' : 'Waitlist'}
+    </button>
+  </div>
+  {message && (
+    <p className={`mt-2 text-sm ${status === 'error' ? 'text-red-400' : 'text-green-400'}`}>
+      {message}
+    </p>
+  )}
+</form>
   );
 }
 
