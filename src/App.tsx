@@ -3,6 +3,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Hero } from './components/sections/Hero';
 import { Products } from './components/sections/Products';
 import { Portfolio } from './components/sections/Portfolio';
+import { Sprints } from './components/sections/Sprints';
 import { Process } from './components/sections/Process';
 import { Pricing } from './components/sections/Pricing';
 import { FAQ } from './components/sections/FAQ';
@@ -29,6 +30,7 @@ function App() {
                 <Hero />
                 <Products />
                 <Portfolio />
+                <Sprints />
                 {/*<Process />*/}
                 <Pricing />
                 <FAQ />
