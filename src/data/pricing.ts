@@ -14,7 +14,7 @@ export const pricingTiers = [
   // },
   {
     id: 'custom',
-    name: 'Product Development',
+    name: 'We Value Speed',
     timeline: 'MVP under 30 business days',
     description: 'Build a fully customized, production-ready product tailored to your specific needs with our experienced team.',
     features: [

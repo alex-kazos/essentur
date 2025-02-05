@@ -32,7 +32,7 @@ function App() {
                 {/*<Process />*/}
                 <Pricing />
                 <FAQ />
-                <Newsletter />
+                {/*<Newsletter />*/}
               </main>
               <Footer />
             </div>

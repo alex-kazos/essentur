@@ -244,9 +244,9 @@ export function Products() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl font-bold mb-4">Our Products</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Cutting-edge AI solutions designed to transform your business
-          </p>
+          {/*<p className="text-gray-400 max-w-2xl mx-auto text-lg">*/}
+          {/*  Cutting-edge AI solutions designed to transform your business*/}
+          {/*</p>*/}
         </motion.div>
 
         <div className="flex justify-center">
