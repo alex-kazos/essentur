@@ -55,30 +55,30 @@ function WaitlistForm() {
   };
 
   return (
-<form onSubmit={handleSubmit} className="flex-1">
-  <div className="relative flex items-center h-[58px] bg-[#1A1F2B] rounded-xl border border-gray-800">
-    <input
-      type="email"
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-      placeholder="Join our Waitlist to get for 50% off!"
-      className="w-full px-5 bg-transparent text-white placeholder-gray-400 focus:outline-none text-base"
-      disabled={status === 'loading' || status === 'success'}
-    />
-    <button
-      type="submit"
-      disabled={status === 'loading' || status === 'success'}
-      className="absolute right-1.5 top-1.5 bottom-1.5 px-7 rounded-xl bg-white hover:bg-gray-100 text-black text-base font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-    >
-      {status === 'loading' ? 'Joining...' : status === 'success' ? 'Joined!' : 'Waitlist'}
-    </button>
-  </div>
-  {message && (
-    <p className={`mt-2 text-sm ${status === 'error' ? 'text-red-400' : 'text-green-400'}`}>
-      {message}
-    </p>
-  )}
-</form>
+    <form onSubmit={handleSubmit} className="flex-1">
+      <div className="relative flex flex-col sm:flex-row items-center bg-[#1A1F2B] rounded-xl border border-gray-800 p-2 sm:p-0">
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Join our Waitlist to get for 50% off!"
+          className="w-full px-4 py-3 sm:py-0 bg-transparent text-white placeholder-gray-400 focus:outline-none text-base sm:h-[58px]"
+          disabled={status === 'loading' || status === 'success'}
+        />
+        <button
+          type="submit"
+          disabled={status === 'loading' || status === 'success'}
+          className="w-full sm:w-auto mt-2 sm:mt-0 px-7 py-3 sm:absolute sm:right-1.5 sm:top-1.5 sm:bottom-1.5 rounded-xl bg-white hover:bg-gray-100 text-black text-base font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
+        >
+          {status === 'loading' ? 'Joining...' : status === 'success' ? 'Joined!' : 'Waitlist'}
+        </button>
+      </div>
+      {message && (
+        <p className={`mt-2 text-sm ${status === 'error' ? 'text-red-400' : 'text-green-400'}`}>
+          {message}
+        </p>
+      )}
+    </form>
   );
 }
 
@@ -243,7 +243,7 @@ export function Products() {
           whileInView={{ opacity: 1 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold mb-4">Our Products</h2>
+          <h2 className="text-5xl font-bold mb-4">Our Products</h2>
           {/*<p className="text-gray-400 max-w-2xl mx-auto text-lg">*/}
           {/*  Cutting-edge AI solutions designed to transform your business*/}
           {/*</p>*/}
