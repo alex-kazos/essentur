@@ -83,7 +83,7 @@ export const Hero = () => {
       </div>
       
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12 sm:py-16 md:py-20">
-        <div className="flex flex-col items-center justify-center space-y-6 xs:space-y-8 sm:space-y-10 md:space-y-12">
+        <div className="flex flex-col items-center justify-center space-y-6 xs:space-y-8 sm:space-y-10 md:space-y-6">
 <motion.h1
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
