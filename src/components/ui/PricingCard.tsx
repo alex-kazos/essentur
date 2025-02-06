@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { Github, Lightbulb } from 'lucide-react';
 import { Button } from './Button';
 import { useAuth } from '@/contexts/AuthContext';
 import type { PricingTier } from '@/types';
@@ -53,7 +54,7 @@ export function PricingCard({ tier, index }: PricingCardProps) {
           {tier.features.map((feature) => (
             <motion.div
               key={feature.id}
-              className={`rounded-3xl p-8 transition-colors duration-300 ${
+              className={`relative overflow-hidden rounded-3xl p-8 transition-colors duration-300 ${
                 feature.icon === 'Code' 
                   ? 'bg-blue-500/10 hover:bg-blue-500/20' 
                   : 'bg-emerald-500/10 hover:bg-emerald-500/20'
@@ -61,7 +62,16 @@ export function PricingCard({ tier, index }: PricingCardProps) {
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <div className="flex flex-col sm:flex-row gap-6 items-start">
+              {/* Background Icon */}
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 opacity-10">
+                {feature.icon === 'Code' ? (
+                  <Github className="w-48 h-48" />
+                ) : (
+                  <Lightbulb className="w-48 h-48" />
+                )}
+              </div>
+
+              <div className="relative z-10 flex flex-col sm:flex-row gap-6 items-start">
                 <div className="flex-shrink-0">
                   {/*<div className={`px-5 py-2.5 rounded-xl text-base font-medium ${*/}
                   {/*  feature.icon === 'Code' */}
