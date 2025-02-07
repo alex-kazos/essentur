@@ -17,6 +17,6 @@ export const pricingTiers = [
         description: 'including revisions that don\'t alter the core scope.'
       }
     ],
-    cta: 'Book a 15\' Discovery Call to Kick Things off!'
+    cta: 'Book a 30\' Discovery Call to Kick Things off!'
   }
 ] as const;

@@ -72,11 +72,9 @@ export function Sprints() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-left mb-8 sm:mb-10 lg:mb-12"
+            className="text-center mb-8 sm:mb-10 lg:mb-12"
           >
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-              See how we work and what you can expect. Results. Quick.
-            </h1>
+            <h2 className="text-5xl font-bold mb-4">How We Work </h2>
           </motion.div>
         </div>
 
