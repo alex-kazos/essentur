@@ -44,7 +44,7 @@ export function Pricing() {
             </div>
 
             {/* Icons below text */}
-            <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-16 pt-8">
+            <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-16 pt-1">
               <motion.div
                 whileHover={{ scale: 1.1 }}
                 className="flex flex-col items-center gap-2"
