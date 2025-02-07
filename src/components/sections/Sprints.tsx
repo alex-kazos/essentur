@@ -14,7 +14,7 @@ const sprints: SprintCard[] = [
     id: 1,
     title: 'Product Strategy',
     features: [
-      '1-hour session to define scope, priorities & business alignment',
+      '30mim session to define scope, priorities & business alignment',
       'Get a Project Cost Estimate & detailed roadmap'
     ]
   },
