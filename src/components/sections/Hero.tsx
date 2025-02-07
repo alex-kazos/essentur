@@ -91,7 +91,7 @@ export const Hero = () => {
   transition={{ duration: 0.8 }}
   className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80 leading-[1.2] px-2"
 >
-  Your AI Idea, Built by Those<br />Who Launched Their Own.
+  Your AI Idea, Built by Those<br />Who Launch Their Own.
 </motion.h1>
           
           <motion.p 
