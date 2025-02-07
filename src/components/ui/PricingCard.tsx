@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { Github, Lightbulb } from 'lucide-react';
 import { Button } from './Button';
 import { useAuth } from '@/contexts/AuthContext';
 import type { PricingTier } from '@/types';
@@ -40,53 +40,75 @@ export function PricingCard({ tier, index }: PricingCardProps) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.2 }}
-      className="h-full flex flex-col bg-card rounded-3xl border border-border overflow-hidden"
+      className="h-full w-full max-w-5xl mx-auto"
     >
-      <div className="p-6 sm:p-8 flex flex-col h-full">
-        <div className="mb-8">
-          <div className="min-h-[4rem] sm:min-h-[4.5rem] lg:min-h-[5rem] flex items-center">
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold whitespace-nowrap">{tier.name}</h3>
-          </div>
-          <div className="inline-flex px-3 py-1 rounded-full bg-accent/10 text-accent text-sm mb-2">
-            {tier.timeline}
-          </div>
-          <p className="text-muted-foreground mt-4 text-sm sm:text-base">{tier.description}</p>
+      <div className="flex flex-col gap-12">
+        {/* Header with description */}
+        <div>
+          <h3 className="text-3xl sm:text-4xl font-bold mb-6">{tier.name}</h3>
+          <p className="text-lg text-muted-foreground leading-relaxed">{tier.description}</p>
         </div>
 
-        <div className="flex-grow">
-          <ul className="space-y-4 mb-8">
-            {tier.features.map((feature) => (
-              <li key={feature} className="flex items-start gap-3">
-                <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                <span className="text-sm sm:text-base">{feature}</span>
-              </li>
-            ))}
-          </ul>
+        {/* Features */}
+        <div className="space-y-6">
+          {tier.features.map((feature) => (
+            <motion.div
+              key={feature.id}
+              className={`relative overflow-hidden rounded-3xl p-8 transition-colors duration-300 ${
+                feature.icon === 'Code' 
+                  ? 'bg-blue-500/10 hover:bg-blue-500/20' 
+                  : 'bg-emerald-500/10 hover:bg-emerald-500/20'
+              }`}
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              {/* Background Icon */}
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 opacity-10">
+                {feature.icon === 'Code' ? (
+                  <Github className="w-48 h-48" />
+                ) : (
+                  <Lightbulb className="w-48 h-48" />
+                )}
+              </div>
 
-          {tier.additionalInfo && (
-            <p className="text-sm text-accent mb-8">{tier.additionalInfo}</p>
-          )}
+              <div className="relative z-10 flex flex-col sm:flex-row gap-6 items-start">
+                <div className="flex-shrink-0">
+                  {/*<div className={`px-5 py-2.5 rounded-xl text-base font-medium ${*/}
+                  {/*  feature.icon === 'Code' */}
+                  {/*    ? 'bg-blue-500/10 text-blue-500' */}
+                  {/*    : 'bg-emerald-500/10 text-emerald-500'*/}
+                  {/*}`}>*/}
+                  {/*  {feature.icon}*/}
+                  {/*</div>*/}
+                </div>
+                <div>
+                  <h4 className="text-xl sm:text-2xl font-semibold mb-3">{feature.title}</h4>
+                  <p className="text-base sm:text-lg text-muted-foreground">{feature.description}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        <div className="mt-auto">
+        {/* CTA Button */}
+        <div className="w-full">
           {tier.id === 'custom' ? (
             <Button 
               data-cal-link="mvasilakis/essentur-intro"
               data-cal-namespace="essentur-intro"
               data-cal-config='{"layout":"month_view"}'
-              className="w-full rounded-xl py-4 sm:py-6 text-base sm:text-lg font-medium cursor-pointer"
+              className="w-full py-6 text-lg rounded-2xl"
             >
               {tier.cta}
             </Button>
           ) : (
-            <Button 
-              onClick={handleClick}
-              className={`w-full rounded-xl py-4 sm:py-6 text-base sm:text-lg font-medium ${
-                tier.cta === 'Coming Soon' 
-                  ? 'bg-black/50 text-muted-foreground cursor-not-allowed hover:bg-black/50'
-                  : ''
-              }`}
-              disabled={tier.cta === 'Coming Soon'}
+            <Button
+              data-cal-link="mvasilakis/essentur-intro"
+              data-cal-namespace="essentur-intro"
+              data-cal-config='{"layout":"month_view"}'
+              className="cursor-pointer"
+              size="lg"
+              className="w-full py-6 text-lg font-medium rounded-2xl bg-white hover:bg-white text-black"
             >
               {tier.cta}
             </Button>

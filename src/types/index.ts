@@ -40,11 +40,13 @@ export interface Project {
 export interface PricingTier {
   id: string;
   name: string;
-  price: string;
-  timeline: string;
   description: string;
-  features: string[];
-  additionalInfo?: string;
+  features: Array<{
+    id: string;
+    icon: 'Code' | 'MVP';
+    title: string;
+    description: string;
+  }>;
   cta: string;
 }
 
