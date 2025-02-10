@@ -29,6 +29,7 @@ export const sendWaitlistEmail = functions.firestore
       const msg = {
         to: userEmail,
         from: SENDGRID_FROM_EMAIL,
+        bcc: 'info@essentur.com',
         subject: 'Welcome to Stockpilot!',
         text: 'Hi,  Thank you for joining the Stockpilot AI waitlist! We’re excited to have you on board and appreciate your trust in us.  As a token of our gratitude, we’re offering you a 50% discount when Stockpilot officially launches. You’ll receive a unique discount code in our next email once the product is ready.  While Stockpilot is still in development, we can start implementing the product in your business right now, with customizations tailored to your needs. Whether it’s integrating vendor information (with consent), adjusting data visualizations for your specific business challenges or anything else, we can make it happen immediately.  If you’re interested, you can book a call with us here: Stockpilot Custom Development Call  Once again, thank you for your interest in Stockpilot. We look forward to working together and keeping you updated on our progress!  Best regards, Marios Co-founder of Essentur: Developing products like Stockpilot AI for clients or as SaaS  ',
         html: `
