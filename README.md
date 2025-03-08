@@ -1,6 +1,6 @@
 # Essentur
 
-A modern web application built with React, TypeScript, and Vite, featuring drag-and-drop functionality, charts, and Supabase integration.
+A modern web application built with React, TypeScript, and Vite, featuring a professional business website with portfolio showcases, and product information.
 
 ## Features
 
@@ -16,7 +16,6 @@ A modern web application built with React, TypeScript, and Vite, featuring drag-
 - TypeScript
 - Vite
 - Tailwind CSS
-- Supabase
 - Chart.js
 - React Router DOM
 - React Hook Form
@@ -35,18 +34,12 @@ Before you begin, ensure you have the following installed:
 1. Clone the repository
 ```bash
 git clone https://github.com/Essentur/essentur.git
-cd essentur-site
+cd essentur
 ```
 
 2. Install dependencies
 ```bash
 npm install
-```
-
-3. Create a `.env` file in the root directory and add your Supabase credentials
-```env
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
 ## Development
@@ -80,20 +73,29 @@ npm run lint
 ## Project Structure
 
 ```
-essentur-site/
-├── src/              # Source files
-├── public/           # Static assets
-├── dist/             # Production build
-├── .env              # Environment variables
-├── .gitignore        # Git ignore rules
-├── index.html        # Entry HTML file
-├── package.json      # Project dependencies and scripts
-├── tsconfig.json     # TypeScript configuration
-├── vite.config.ts    # Vite configuration
-└── tailwind.config.js # Tailwind CSS configuration
+essentur/
+├── src/                 # Source files
+│   ├── app/             # Application-specific functionality
+│   ├── assets/          # Static assets (images, etc.)
+│   ├── components/      # Reusable UI components
+│   │   ├── auth/        # Authentication components
+│   │   ├── layout/      # Layout components like Navbar
+│   │   ├── sections/    # Page section components
+│   │   └── ui/          # Primitive UI components
+│   ├── contexts/        # React context providers
+│   ├── data/            # Static data and mock data
+│   ├── hooks/           # Custom React hooks
+│   ├── lib/             # Utility libraries
+│   ├── pages/           # Page components
+│   ├── types/           # TypeScript type definitions
+│   └── utils/           # Utility functions
+├── public/              # Static assets
+├── index.html           # Entry HTML file
+├── package.json         # Project dependencies and scripts
+├── tsconfig.json        # TypeScript configuration
+├── vite.config.ts       # Vite configuration
+└── tailwind.config.js   # Tailwind CSS configuration
 ```
-
-
 
 ## License
 
