@@ -1,0 +1,11 @@
+name = "essentur"
+type = "javascript"
+
+# Configure site that will be deployed to Cloudflare Pages
+[site]
+bucket = "./dist"
+
+# Handle SPA routing by serving index.html for all routes
+[site.mounts]
+source = "./dist"
+destination = "/"
