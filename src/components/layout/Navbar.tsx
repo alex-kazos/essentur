@@ -13,12 +13,12 @@ export function Navbar() {
 
           <div className="flex items-center">
             <Button
-              data-cal-link="mvasilakis/essentur-intro"
-              data-cal-namespace="essentur-intro"
+              data-cal-link="alex-kazos/15min"
+              data-cal-namespace="15min"
               data-cal-config='{"layout":"month_view"}'
               className="cursor-pointer"
             >
-              Book a 30' Call
+              Book a Call
             </Button>
           </div>
         </div>

@@ -1,11 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { supabase } from '@/lib/supabase';
 import { Send, Paperclip } from 'lucide-react';
 import { Button } from '../ui/Button';
-import type { Tables } from '@/types/supabase';
 
-type Message = Tables['messages']['Row'];
+interface Message {
+  id: string;
+  content: string;
+  sender_id: string;
+  created_at: string;
+}
 
 export function ChatPanel() {
   const { user } = useAuth();
@@ -14,51 +17,46 @@ export function ChatPanel() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Subscribe to new messages
-    const channel = supabase
-      .channel('messages')
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'messages' },
-        (payload) => {
-          const newMessage = payload.new as Message;
-          setMessages((prev) => [...prev, newMessage]);
-        }
-      )
-      .subscribe();
-
-    // Fetch existing messages
-    const fetchMessages = async () => {
-      const { data } = await supabase
-        .from('messages')
-        .select('*')
-        .order('created_at', { ascending: true });
-      
-      if (data) setMessages(data);
-    };
-
-    fetchMessages();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
+    const mockMessages: Message[] = [
+      {
+        id: '1',
+        content: 'Welcome to the team chat!',
+        sender_id: 'system',
+        created_at: new Date(Date.now() - 86400000).toISOString() // 1 day ago
+      },
+      {
+        id: '2',
+        content: 'How is the project coming along?',
+        sender_id: 'user2',
+        created_at: new Date(Date.now() - 3600000).toISOString() // 1 hour ago
+      },
+      {
+        id: '3',
+        content: 'Making good progress! The dashboard is almost complete.',
+        sender_id: user?.id || 'unknown',
+        created_at: new Date(Date.now() - 1800000).toISOString() // 30 minutes ago
+      }
+    ];
+    
+    setMessages(mockMessages);
+  }, [user]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  const sendMessage = async () => {
+  const sendMessage = () => {
     if (!newMessage.trim() || !user) return;
 
-    const { error } = await supabase.from('messages').insert({
+    const newMsg: Message = {
+      id: Date.now().toString(),
       content: newMessage,
       sender_id: user.id,
-    });
+      created_at: new Date().toISOString()
+    };
 
-    if (!error) {
-      setNewMessage('');
-    }
+    setMessages([...messages, newMsg]);
+    setNewMessage('');
   };
 
   return (

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
-import { supabase } from '@/lib/supabase';
 
 export function Auth() {
   const navigate = useNavigate();
@@ -19,19 +18,27 @@ export function Auth() {
     setIsLoading(true);
 
     try {
+      // Simple mock auth implementation using localStorage
       if (mode === 'signin') {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) throw error;
+        // For demo purposes, any email/password combination works
+        // In a real app, you would validate credentials against a backend
+        const mockUser = {
+          id: '12345',
+          email: email,
+          username: email.split('@')[0]
+        };
+        localStorage.setItem('user', JSON.stringify(mockUser));
       } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-        });
-        if (error) throw error;
+        // In signup mode, simply store the user in localStorage
+        const mockUser = {
+          id: Date.now().toString(),
+          email: email,
+          username: email.split('@')[0]
+        };
+        localStorage.setItem('user', JSON.stringify(mockUser));
       }
+      
+      // Redirect after successful authentication
       navigate('/');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');

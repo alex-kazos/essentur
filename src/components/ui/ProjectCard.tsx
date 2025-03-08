@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Code2, Users } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Code2, Users } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from './Button';
 import { AnimatedProjectIcon } from './AnimatedProjectIcon';
 import type { Project } from '@/types';
@@ -12,6 +12,12 @@ interface ProjectCardProps {
 
 export const ProjectCard = ({ project, index }: ProjectCardProps) => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Determine if we're currently viewing this project's detail page
+  const isDetailView = 
+    (project.id === '2' && location.pathname === '/age-check-spotter') || 
+    (project.id === '1' && location.pathname === '/essentur-website');
 
   const handleViewCaseStudy = () => {
     if (project.id === '2') { // AgeCheck Spotter
@@ -31,7 +37,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
           whileInView={{opacity: 1, y: 0}}
           transition={{delay: index * 0.2}}
           whileHover={{y: -5}}
-          className="bg-card rounded-xl overflow-hidden border border-border group h-full flex flex-col"
+          className="bg-card rounded-xl overflow-hidden border border-border group h-full flex flex-col relative"
       >
         <div className="relative p-6 flex-1 flex flex-col">
           <div className="flex flex-col sm:flex-row gap-6 flex-1">
@@ -80,13 +86,15 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
               </div>
 
               <div className="mt-auto pt-6">
-                <Button
-                    className="flex items-center gap-2 group w-auto justify-center px-3 py-1 text-sm"
-                    onClick={handleViewCaseStudy}
-                >
-                  <Code2 className="h-4 w-4 transition-transform group-hover:scale-110" />
-                  View Case Study
-                </Button>
+                {!isDetailView && (
+                  <Button
+                      className="flex items-center gap-2 group w-auto justify-center px-3 py-1 text-sm"
+                      onClick={handleViewCaseStudy}
+                  >
+                    <Code2 className="h-4 w-4 transition-transform group-hover:scale-110" />
+                    View Case Study
+                  </Button>
+                )}
               </div>
             </motion.div>
           </div>

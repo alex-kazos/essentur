@@ -1,8 +1,28 @@
-import type { Tables } from './supabase';
 import type { LucideIcon } from 'lucide-react';
 
-export type Task = Tables['tasks']['Row'];
-export type Message = Tables['messages']['Row'];
+// Custom task type to replace Supabase table type
+export interface Task {
+  id: string;
+  title: string;
+  description: string | null;
+  status: 'todo' | 'in_progress' | 'done';
+  priority: 'low' | 'medium' | 'high';
+  assignee_id: string | null;
+  due_date: string | null;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+}
+
+// Custom message type to replace Supabase table type
+export interface Message {
+  id: string;
+  content: string;
+  sender_id: string;
+  created_at: string;
+  updated_at: string;
+  read_by: string[];
+}
 
 export interface Product {
   icon: LucideIcon;

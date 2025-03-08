@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Navbar } from '@/components/layout/Navbar';
 import { 
@@ -9,8 +9,7 @@ import {
   Upload, 
   Scan, 
   Calculator,
-  Code2,
-  ExternalLink
+  X
 } from 'lucide-react';
 import { CaseStudyHero } from '@/components/case-studies/CaseStudyHero';
 import { CaseStudyMetrics } from '@/components/case-studies/CaseStudyMetrics';
@@ -18,6 +17,7 @@ import { NextSteps } from '@/components/case-studies/NextSteps';
 
 export function AgeCheckSpotter() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (location.state?.scrollToTop) {
@@ -25,9 +25,26 @@ export function AgeCheckSpotter() {
     }
   }, []);
 
+  const handleGoBack = () => {
+    navigate(-1); // Navigate back to previous page
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      
+      {/* X Button at the top right */}
+      <div className="fixed top-4 right-4 z-50">
+        <motion.button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="p-2 rounded-full bg-black/70 backdrop-blur-sm border border-border hover:bg-black text-white shadow-lg"
+          onClick={handleGoBack}
+          aria-label="Close article"
+        >
+          <X className="h-5 w-5" />
+        </motion.button>
+      </div>
       
       <main className="pt-16">
         <CaseStudyHero />
@@ -115,9 +132,8 @@ export function AgeCheckSpotter() {
                   <iframe 
                     src="https://www.loom.com/embed/50b1fa76ca2a4eb084e62d4069d7c985?sid=52cad8e7-e688-4023-a9e6-775ccc59eede" 
                     frameBorder="0" 
-                    webkitallowfullscreen="true"
-                    mozallowfullscreen="true"
                     allowFullScreen 
+                    loading="lazy"
                     style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
                   ></iframe>
                 </div>

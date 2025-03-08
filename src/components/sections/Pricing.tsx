@@ -6,7 +6,7 @@ import { Slack, Github, Lightbulb } from 'lucide-react';
 export function Pricing() {
   useEffect(() => {
     (async function () {
-      const cal = await getCalApi({ namespace: "essentur-intro" });
+      const cal = await getCalApi({ namespace: "15min" });
       cal("ui", { hideEventTypeDetails: true, layout: "month_view" });
     })();
   }, []);
@@ -82,8 +82,8 @@ export function Pricing() {
             className="relative bg-zinc-900 rounded-2xl p-4 sm:p-6 h-[400px] sm:h-[500px] lg:h-[600px] mt-8 lg:mt-0"
           >
             <Cal
-              namespace="essentur-intro"
-              calLink="mvasilakis/essentur-intro"
+              namespace="15min"
+              calLink="alex-kazos/15min"
               style={{ width: "100%", height: "100%", overflow: "scroll" }}
               config={{ layout: "month_view" }}
             />

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Loader2 } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { supabase } from '@/lib/supabase';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -54,18 +53,24 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
     setIsLoading(true);
 
     try {
+      // Simple mock auth implementation using localStorage
       if (mode === 'signin') {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) throw error;
+        // For demo purposes, any email/password combination works
+        // In a real app, you would validate credentials against a backend
+        const mockUser = {
+          id: '12345',
+          email: email,
+          username: email.split('@')[0]
+        };
+        localStorage.setItem('user', JSON.stringify(mockUser));
       } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-        });
-        if (error) throw error;
+        // In signup mode, simply store the user in localStorage
+        const mockUser = {
+          id: Date.now().toString(),
+          email: email,
+          username: email.split('@')[0]
+        };
+        localStorage.setItem('user', JSON.stringify(mockUser));
       }
       onClose();
     } catch (err) {

@@ -1,26 +1,26 @@
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Linkedin, Twitter, Instagram } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Twitter, Rss } from 'lucide-react';
 
 const contactInfo = [
-  { icon: Mail, text: 'info@essentur.com' },
-  { icon: MapPin, text: 'Athens, Greece, Europe' }
+  { icon: Mail, text: 'info@mail.com' },
+  { icon: MapPin, text: 'Athens, Greece' }
 ];
 
 const socialLinks = [
   { 
     icon: Linkedin, 
-    href: 'https://www.linkedin.com/company/essenturhq/', 
+    href: 'https://www.linkedin.com/in/alex-kazos/',
     label: 'LinkedIn' 
   },
   { 
-    icon: Twitter, 
-    href: 'https://x.com/EssenturHQ', 
+    icon: Twitter,
+    href: 'https://x.com/a_kazos',
     label: 'X (Twitter)' 
   },
-  { 
-    icon: Instagram, 
-    href: 'https://www.instagram.com/essenturhq/', 
-    label: 'Instagram' 
+  {
+    icon: Rss,
+    href: 'https://alexkazos.substack.com',
+    label: 'Instagram'
   }
 ];
 
